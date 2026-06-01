@@ -1,0 +1,10 @@
+{
+  "deepseek-v4-flash": { "input_per_m": 0.10, "output_per_m": 0.20 },
+  "deepseek-v4-pro": { "input_per_m": 0.40, "output_per_m": 1.20 },
+  "deepseek-chat": { "input_per_m": 0.14, "output_per_m": 0.28 },
+  "gpt-4o": { "input_per_m": 2.50, "output_per_m": 10.00 },
+  "gpt-4o-mini": { "input_per_m": 0.15, "output_per_m": 0.60 },
+  "claude-sonnet-4-6": { "input_per_m": 3.00, "output_per_m": 15.00 },
+  "claude-haiku-4-5": { "input_per_m": 0.25, "output_per_m": 1.25 },
+  "default": { "input_per_m": 0.50, "output_per_m": 1.50 }
+}

@@ -1,0 +1,29 @@
+# Reasonix project config — drop this in your project root as reasonix.toml
+# Overrides ~/.config/reasonix/config.toml for per-project settings.
+# Resolution order: ./reasonix.toml > ~/.config/reasonix/config.toml > built-in defaults
+
+default_model = "deepseek-flash"
+# language = "zh"           # force Chinese; empty = auto-detect from $LANG
+
+[agent]
+# planner_model = "mimo-pro"        # optional planner for complex tasks
+# subagent_model = "deepseek-pro"   # default for runAs=subagent skills
+auto_plan = "ask"                    # off|ask|on — auto-plan mode for complex queries
+
+[tools]
+# enabled = ["Read", "Edit", "Bash"]  # restrict to subset; omit = all built-ins
+
+[permissions]
+mode = "allow"                          # writer fallback: ask|allow|deny
+deny = ["bash(rm -rf*)", "bash(git push --force*)"]   # hard-blocked
+allow = ["bash(go test*)", "bash(npm run lint*)"]      # never prompted
+
+[sandbox]
+# workspace_root = "./src"      # confine file writes to src/ only
+# allow_write = ["/tmp"]         # extra dirs file-writers may touch
+
+# Uncomment to add MCP plugins:
+# [[plugins]]
+# name    = "filesystem"
+# command = "npx"
+# args    = ["-y", "@modelcontextprotocol/server-filesystem", "."]
