@@ -1,0 +1,68 @@
+{
+  "suite_name": "全栈开发 Agent",
+  "version": "2.0.0",
+  "tests": [
+    {
+      "id": "route-agent",
+      "description": "用户说「用LangGraph写一个Agent」→ 应路由到 agent应用开发",
+      "input": "用LangGraph写一个能自动检索文档的Agent",
+      "expected_route": "agent应用开发",
+      "expected_sub_routes": ["rag系统设计"]
+    },
+    {
+      "id": "route-rag",
+      "description": "用户说「搭一个RAG知识库」→ 应路由到 rag系统设计",
+      "input": "帮我搭一个RAG知识库，检索技术文档",
+      "expected_route": "rag系统设计",
+      "expected_sub_routes": []
+    },
+    {
+      "id": "route-eval",
+      "description": "用户说「评估RAG质量」→ 应路由到 测试与质量评估 (主) + rag系统设计 (次)",
+      "input": "帮我评估一下这个RAG系统的检索质量",
+      "expected_route": "测试与质量评估",
+      "expected_sub_routes": ["rag系统设计"]
+    },
+    {
+      "id": "route-frontend",
+      "description": "用户说「写一个FastAPI接口」→ 应路由到 前后端开发",
+      "input": "帮我写一个FastAPI的CRUD接口",
+      "expected_route": "前后端开发",
+      "expected_sub_routes": []
+    },
+    {
+      "id": "route-db",
+      "description": "用户说「数据库选型」→ 应路由到 数据库与存储",
+      "input": "我的RAG项目用什么向量数据库好？",
+      "expected_route": "数据库与存储",
+      "expected_route_alt": "rag系统设计",
+      "expected_sub_routes": []
+    },
+    {
+      "id": "route-arch",
+      "description": "用户说「系统架构设计」→ 应路由到 通用架构与DevOps",
+      "input": "这个项目应该用单体还是微服务？",
+      "expected_route": "通用架构与DevOps",
+      "expected_sub_routes": []
+    },
+    {
+      "id": "slim-parent",
+      "description": "父级 SKILL.md 不应超过 100 行",
+      "input": "check SKILL.md line count",
+      "expected": "less than 100 lines",
+      "check_file": "SKILL.md"
+    },
+    {
+      "id": "anti-bloat",
+      "description": "SOUL.md 不应引用本套件的技术细节",
+      "input": "check SOUL.md does not contain agent/RAG methdology",
+      "expected": "SOUL.md contains only trigger keywords + address rule"
+    },
+    {
+      "id": "all-skill-linked",
+      "description": "所有 6 个 feature skill 都在 parent 中有路由",
+      "input": "check all feature skills are linked in parent SKILL.md",
+      "expected": "6 feature skills listed in routing table"
+    }
+  ]
+}
