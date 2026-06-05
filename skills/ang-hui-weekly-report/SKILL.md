@@ -29,7 +29,7 @@ tags: [周报, weekly-report, feishu, ang-hui, podcast, video]
 
 ```python
 # 1. 从 .env 读取凭证
-source /home/deii/.hermes/.env
+source /root/.hermes/.env
 
 # 2. 获取 tenant_access_token
 curl -s -X POST 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal' \

@@ -50,7 +50,7 @@ git push origin main
 ```bash
 python3 -c "
 import sqlite3
-conn = sqlite3.connect('/home/deii/.cc-switch/cc-switch.db')
+conn = sqlite3.connect('/root/.cc-switch/cc-switch.db')
 cur = conn.cursor()
 cur.execute('UPDATE skills SET enabled_hermes=1, updated_at=0')
 conn.commit()
@@ -65,10 +65,10 @@ cc-switch skills sync --app hermes
 ```yaml
 skills:
   external_dirs:
-    - /home/deii/.cc-switch/skills
+    - /root/.cc-switch/skills
 ```
 
-如没有则：`sed -i 's|external_dirs: \[\]|external_dirs:\n    - /home/deii/.cc-switch/skills|' ~/.hermes/config.yaml`
+如没有则：`sed -i 's|external_dirs: \[\]|external_dirs:\n    - /root/.cc-switch/skills|' ~/.hermes/config.yaml`
 
 #### 1.4 WebDAV 云同步（可选）
 

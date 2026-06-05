@@ -401,7 +401,7 @@ goals:
   max_turns: 20
 skills:
   external_dirs:
-  - /home/deii/.cc-switch/skills
+  - /root/.cc-switch/skills
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10

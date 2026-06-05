@@ -131,7 +131,7 @@ print('Done — all skills enabled for Hermes')
 # ~/.hermes/config.yaml
 skills:
   external_dirs:
-    - /home/deii/.cc-switch/skills
+    - /root/.cc-switch/skills
 ```
 
 注意：此方法需要重启 Hermes 会话后生效，且重复目录下的同名 skill 可能冲突。

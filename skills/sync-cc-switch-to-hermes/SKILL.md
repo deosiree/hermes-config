@@ -24,7 +24,7 @@ cp ~/.cc-switch/cc-switch.db ~/.cc-switch/cc-switch.db.bak
 ```bash
 python3 -c "
 import sqlite3
-conn = sqlite3.connect('/home/deii/.cc-switch/cc-switch.db')
+conn = sqlite3.connect('/root/.cc-switch/cc-switch.db')
 cur = conn.cursor()
 before = cur.execute('SELECT COUNT(*) FROM skills WHERE enabled_hermes=0').fetchone()[0]
 cur.execute('UPDATE skills SET enabled_hermes=1, updated_at=0')
@@ -36,19 +36,19 @@ print(f'已启用: {after}/{after} ✅')
 
 ### 3. 配置 Hermes config 挂载 external_dirs
 
-检查 `~/.hermes/config.yaml` 中 `skills.external_dirs` 是否包含 `/home/deii/.cc-switch/skills`，如果没有则添加：
+检查 `~/.hermes/config.yaml` 中 `skills.external_dirs` 是否包含 `/root/.cc-switch/skills`，如果没有则添加：
 
 ```yaml
 skills:
   external_dirs:
-    - /home/deii/.cc-switch/skills
+    - /root/.cc-switch/skills
   template_vars: true
 ```
 
 `~/.hermes/config.yaml` 是受保护文件，`patch` 工具可能拒绝修改，改用 `sed -i` 写入：
 
 ```bash
-sed -i 's|external_dirs: \[\]|external_dirs:\n    - /home/deii/.cc-switch/skills|' ~/.hermes/config.yaml
+sed -i 's|external_dirs: \[\]|external_dirs:\n    - /root/.cc-switch/skills|' ~/.hermes/config.yaml
 ```
 
 ### 4. 同步到 Hermes 目录
@@ -69,7 +69,7 @@ cc-switch config webdav upload
 # 检查全部启用
 python3 -c "
 import sqlite3
-conn = sqlite3.connect('/home/deii/.cc-switch/cc-switch.db')
+conn = sqlite3.connect('/root/.cc-switch/cc-switch.db')
 cur = conn.cursor()
 total = cur.execute('SELECT COUNT(*) FROM skills').fetchone()[0]
 hermes = cur.execute('SELECT COUNT(*) FROM skills WHERE enabled_hermes=1').fetchone()[0]
@@ -79,7 +79,7 @@ print(f'Hermes启用: {hermes}/{total}')
 # 检查同步状态
 python3 -c "
 import json
-with open('/home/deii/.cc-switch/settings.json') as f:
+with open('/root/.cc-switch/settings.json') as f:
     cfg = json.load(f)
 ws = cfg.get('webdavSync', {}).get('status', {})
 ok = ws.get('lastLocalManifestHash') == ws.get('lastRemoteManifestHash')

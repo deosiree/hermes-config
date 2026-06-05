@@ -65,14 +65,14 @@ StartLimitIntervalSec=0
 Type=simple
 User=deii
 Group=deii
-ExecStart=/home/deii/.hermes/hermes-agent/venv/bin/python3 -m hermes_cli.main gateway run --replace
-WorkingDirectory=/home/deii/.hermes
-Environment="HOME=/home/deii"
+ExecStart=/root/.hermes/hermes-agent/venv/bin/python3 -m hermes_cli.main gateway run --replace
+WorkingDirectory=/root/.hermes
+Environment="HOME=/root"
 Environment="USER=deii"
 Environment="LOGNAME=deii"
-Environment="PATH=/home/deii/.hermes/hermes-agent/venv/bin:/home/deii/.local/bin:/usr/local/bin:/usr/bin:/bin:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS/system32/Wbem:/mnt/c/WINDOWS/system32/WindowsPowerShell/v1.0"
-Environment="VIRTUAL_ENV=/home/deii/.hermes/hermes-agent/venv"
-Environment="HERMES_HOME=/home/deii/.hermes"
+Environment="PATH=/root/.hermes/hermes-agent/venv/bin:/root/.local/bin:/usr/local/bin:/usr/bin:/bin:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS/system32/Wbem:/mnt/c/WINDOWS/system32/WindowsPowerShell/v1.0"
+Environment="VIRTUAL_ENV=/root/.hermes/hermes-agent/venv"
+Environment="HERMES_HOME=/root/.hermes"
 Restart=always
 RestartSec=5
 RestartMaxDelaySec=300
@@ -116,8 +116,8 @@ descriptions, and is kept up-to-date across Hermes updates):
 ```bash
 # Non-interactive: answer N (don't start again) and Y (start on boot)
 /mnt/c/WINDOWS/system32/wsl.exe -u root bash -c \
-  'printf "n\nY\n" | HOME=/home/deii HERMES_HOME=/home/deii/.hermes \
-    /home/deii/.hermes/hermes-agent/venv/bin/python3 \
+  'printf "n\nY\n" | HOME=/root HERMES_HOME=/root/.hermes \
+    /root/.hermes/hermes-agent/venv/bin/python3 \
     -m hermes_cli.main gateway install --system --run-as-user deii --force'
 ```
 
@@ -146,8 +146,8 @@ EOF'
 
 # Install a systemd service
 /mnt/c/WINDOWS/system32/wsl.exe -u root bash -c '
-  printf "n\nY\n" | HOME=/home/deii HERMES_HOME=/home/deii/.hermes \
-    /home/deii/.hermes/hermes-agent/venv/bin/python3 \
+  printf "n\nY\n" | HOME=/root HERMES_HOME=/root/.hermes \
+    /root/.hermes/hermes-agent/venv/bin/python3 \
     -m hermes_cli.main gateway install --system --run-as-user deii --force
 '
 ```

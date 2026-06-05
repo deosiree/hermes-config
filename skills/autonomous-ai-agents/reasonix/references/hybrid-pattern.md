@@ -66,7 +66,7 @@ Save as `/tmp/rr.sh` for quick access:
 ```bash
 #!/bin/bash
 set -e
-set -a; source /home/deii/.hermes/.env; set +a
-cd /home/deii/cursor-config
+set -a; source /root/.hermes/.env; set +a
+cd /root/cursor-config
 exec reasonix run "$@"
 ```

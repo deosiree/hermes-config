@@ -19,7 +19,7 @@ Create a helper script that sources Hermes' environment before calling Reasonix:
 ```bash
 #!/bin/bash
 set -e
-set -a; source /home/deii/.hermes/.env; set +a
+set -a; source /root/.hermes/.env; set +a
 cd /path/to/project
 exec reasonix run "$@"
 ```
