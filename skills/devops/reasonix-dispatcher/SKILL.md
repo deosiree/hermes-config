@@ -134,6 +134,7 @@ bash ~/.hermes/skills/devops/reasonix-dispatcher/scripts/skill-bridge.sh \
 | 多个任务塞进同一 reasonix run | 混在一起 → cache 失效 |
 | 修改 Hermes system prompt 动态内容 | 破坏 DeepSeek 字节级 prefix cache |
 | 在 reasonix run task 里混入 WSL 特有路径 | Reasonix 可能在其他环境执行，路径不通用 |
+| **dispatcher.py 不检查 intent gate**（orchestration 仍走 Reasonix） | 白烧 token，`classify()` 已返回 orchestration 但 dispatch() 忽略 |
 
 ## 关联文件
 

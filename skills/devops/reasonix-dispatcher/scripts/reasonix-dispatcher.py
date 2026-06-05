@@ -198,6 +198,11 @@ def dispatch(
 
         result['skill_used'] = skill_used
 
+        # ⛔ Intent gate: orchestration 类不走 Reasonix（省 token，不走 Cache）
+        if intent == 'orchestration':
+            result['route'] = 'hermes'
+            return result
+
         if not is_available():
             result['route'] = 'hermes'
             result['error'] = 'reasonix command not found on PATH'
