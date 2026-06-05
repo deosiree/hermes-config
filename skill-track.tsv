@@ -299,4 +299,5 @@ zh-translate	0	2026-06-05	false
 表单校验-规则工厂formRules	0	2026-06-05	false
 金点子	0	2026-06-05	false
 skill-tracker	3	2026-06-05	true
-reasonix	1	2026-06-05	false
+reasonix	2	2026-06-05	false
+delegate-to-reasonix	1	2026-06-05	false
