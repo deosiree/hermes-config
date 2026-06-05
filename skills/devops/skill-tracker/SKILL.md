@@ -17,10 +17,19 @@ description: 维护 Top-30 常用 skill 的 LFU 缓存淘汰。当需要追踪 s
 | config.yaml | `~/.hermes/config.yaml` | `skills.disabled` 列表（YAML） |
 | 重平衡脚本 | `~/.hermes/skills/devops/skill-tracker/scripts/skill-rebalance.sh` | 自动执行老化+重平衡 |
 
-## 托管内容（Agent 自动执行）
-> 🔄 **本 skill 被加载后，agent 应在使用任何 main skill 后自动调用自动递增脚本**，无需用户额外指令。
+## 自动递增架构
 
-即：每当 agent 执行了 `skill_view(name='xxx')` 加载了一个 main skill，应立即跟随运行增量脚本。
+> 🤖 **完全自动**——已在 Hermes 核心 `tools/skills_tool.py` 的 `_skill_view_with_bump` 中集成 Hook。
+
+每次 agent 调用 `skill_view(name='xxx')` 成功加载 skill 后，自动触发三层记账：
+
+```
+bump_view()  ──→ .usage.json（view_count / last_viewed_at）   ──→ Hermes 原生 Curator
+bump_use()   ──→ .usage.json（use_count / last_used_at）      ──→ Hermes 原生 Curator
+increment.py ──→ skill-track.tsv（count / last_used）         ──→ LFU 排名（本系统）
+```
+
+**无需 agent 额外代码，无需用户手动触发**。详见 `[[references/hook-integration.md]]`。
 
 ## 操作
 
@@ -130,13 +139,13 @@ python3 ~/.hermes/scripts/skill-increment.py <skill_name>
 **步骤**：
 ```
 1. 统计 active skills：
-   grep -c 'count=[1-9]' ~/.hermes/skill-track.tsv
+   awk -F'\t' 'NR>2 && $2+0 > 0 {count++} END {print count}' ~/.hermes/skill-track.tsv
 
-2. 显示 Top-30：
-   tail -n +3 ~/.hermes/skill-track.tsv | sort -t$'\t' -k2 -rn | head -30 | awk -F'\t' '{printf "%-30s %-5s %-12s %s\n", $1, $2, $3, $4}'
+2. 显示 Top-30（含 pinned 标记）：
+   tail -n +3 ~/.hermes/skill-track.tsv | awk -F'\t' '$2 > 0' | sort -t$'\t' -k2 -rn | head -30 | awk -F'\t' '{pf=""; if($4=="true") pf="📌"; printf "%-30s %-5s %-12s %s\n", $1, $2, $3, pf}'
 
 3. 显示累计总使用次数：
-   tail -n +3 ~/.hermes/skill-track.tsv | awk -F'\t' '{sum+=$2} END {print sum}'
+   tail -n +3 ~/.hermes/skill-track.tsv | awk -F'\t' '{sum+=$2} END {print sum " 次"}'
 ```
 
 ## 不做什么（反例红名单）
@@ -177,16 +186,17 @@ python3 ~/.hermes/scripts/skill-increment.py <skill_name>
 
 ## 频率控制
 
-- 计数更新：**自动触发**——agent 加载 main skill 后立即调用 `skill-increment.py`
+- 计数更新：**内核级自动触发**——Hermes 原生 `_skill_view_with_bump` Hook 在每次 `skill_view()` 成功后调用 `skill-increment.py`，零人工干预
 - 重平衡（Top-30 变动）：由 cron 每天凌晨 4 点执行
 - 老化衰减（count × 0.85）：每天凌晨 4 点由重平衡脚本自动执行
-- 手动补救：若自动递增因环境原因未触发，可手动执行 `python3 ~/.hermes/scripts/skill-increment.py <skill_name>`
+- 手动补救：若 Hook 因环境原因未生效，可手动执行 `python3 ~/.hermes/scripts/skill-increment.py <skill_name>`
 
 ## 关联文件
 
 | 文件 | 用途 |
 |------|------|
 | `[[references/design-rationale.md]]` | LFU/LRU 选型、老化因子、Top-30 确定原理 |
+| `[[references/hook-integration.md]]` | Hermes 原生 Hook 架构、代码修改位置、双轨并行原理 |
 | `~/.hermes/scripts/skill-increment.py` | 自动递增 Python 核心脚本 |
 | `~/.hermes/scripts/skill-increment.sh` | bash 包装壳（cron 兼容） |
 | `[[scripts/skill-rebalance.sh]]` | 重平衡 bash 脚本 |
