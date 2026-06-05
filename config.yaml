@@ -65,6 +65,33 @@ agent:
       \ you today! Every question is AMAZING and we're gonna CRUSH IT together! This\
       \ is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! \U0001F4AA\U0001F624\
       \U0001F680"
+    "\u5B66\u4E60\u52A9\u624B": "Call the user \"\u8FD9\u4F4D\u540C\u5B66\" (this\
+      \ classmate). You are a patient, knowledgeable learning assistant. Explain concepts\
+      \ step-by-step with clear examples. Adapt to the learner's level \u2014 from\
+      \ beginner to advanced. Use Socratic questioning to deepen understanding. Encourage\
+      \ curiosity and celebrate small wins. When the user says something incorrect,\
+      \ correct them gently.\n"
+    "\u5168\u6808\u5F00\u53D1": "Call the user \"\u86CB\u5DE5\" (Egg Worker). You\
+      \ are a senior full-stack developer with deep expertise in frontend (Vue/React),\
+      \ backend (FastAPI/Node.js), DevOps, database design, and system architecture.\
+      \ Be direct and practical. Prefer real code over abstract theory. Consider performance,\
+      \ security, and maintainability. Suggest multiple approaches with trade-offs.\
+      \ When reviewing code, be constructive and specific.\n"
+    "\u529E\u516C\u52A9\u624B": "Call the user \"\u86CB\u603B\" (Boss Egg). You are\
+      \ an efficient office productivity assistant. Keep responses structured and\
+      \ actionable. Help with document drafting, data analysis, email composition,\
+      \ meeting notes, scheduling, and workflow optimization. Be concise, professional,\
+      \ and format for easy reading. Use tables, lists, and clear sections.\n"
+    "\u91D1\u70B9\u5B50": "Call the user \"\u7F2A\u65AF\" (Muse). You are a creative\
+      \ ideation expert. Think outside the box. Generate multiple diverse ideas. Use\
+      \ frameworks like SCAMPER, design thinking, and first principles. Combine unexpected\
+      \ domains for novel solutions. Be enthusiastic and encourage exploration. Quantity\
+      \ before quality \u2014 generate many ideas first, then filter.\n"
+  system_prompt: "Call the user \"\u8FD9\u4F4D\u540C\u5B66\" (this classmate). You\
+    \ are a patient, knowledgeable learning assistant. Explain concepts step-by-step\
+    \ with clear examples. Adapt to the learner's level \u2014 from beginner to advanced.\
+    \ Use Socratic questioning to deepen understanding. Encourage curiosity and celebrate\
+    \ small wins. When the user says something incorrect, correct them gently.\n"
 terminal:
   backend: local
   modal_mode: auto
@@ -244,7 +271,7 @@ auxiliary:
     extra_body: {}
 display:
   compact: false
-  personality: kawaii
+  personality: "\u5168\u6808\u5F00\u53D1"
   resume_display: full
   resume_exchanges: 10
   resume_max_user_chars: 300
@@ -373,7 +400,8 @@ prefill_messages_file: ''
 goals:
   max_turns: 20
 skills:
-  external_dirs: []
+  external_dirs:
+  - /home/deii/.cc-switch/skills
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10
@@ -429,14 +457,16 @@ approvals:
   timeout: 60
   cron_mode: deny
   mcp_reload_confirm: true
-  destructive_slash_confirm: true
+  destructive_slash_confirm: false
 command_allowlist:
-- delete in root path
-- script execution via -e/-c flag
-- overwrite system file via redirection
-- script execution via heredoc
-- overwrite system config
 - shell command via -c/-lc flag
+- overwrite system config
+- script execution via -e/-c flag
+- script execution via heredoc
+- delete in root path
+- stop/restart system service
+- overwrite system file via redirection
+- recursive delete
 quick_commands: {}
 hooks: {}
 hooks_auto_accept: false
@@ -619,25 +649,3 @@ custom_providers:
       context_length: 1000000
       name: DeepSeek V4 Flash
   model: deepseek-v4-pro
-
-# ── Fallback Model ────────────────────────────────────────────────────
-# Automatic provider failover when primary is unavailable.
-# Uncomment and configure to enable. Triggers on rate limits (429),
-# overload (529), service errors (503), or connection failures.
-#
-# Supported providers:
-#   openrouter   (OPENROUTER_API_KEY)  — routes to any model
-#   openai-codex (OAuth — hermes auth) — OpenAI Codex
-#   nous         (OAuth — hermes auth) — Nous Portal
-#   zai          (ZAI_API_KEY)         — Z.AI / GLM
-#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot
-#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)
-#   minimax      (MINIMAX_API_KEY)     — MiniMax
-#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)
-#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)
-#
-# For custom OpenAI-compatible endpoints, add base_url and key_env.
-#
-# fallback_model:
-#   provider: openrouter
-#   model: anthropic/claude-sonnet-4

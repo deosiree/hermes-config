@@ -110,6 +110,7 @@ terminal(command="reasonix run 'Refactor src/auth.py to use JWT tokens. Add prop
 | File | Purpose |
 |------|---------|
 | `references/deepseek-auth.md` | API key setup — inherit from Hermes or configure standalone |
+| `references/hybrid-pattern.md` | How to combine Reasonix content generation with Hermes file tools (Reasonix cannot write files) |
 | `templates/reasonix.toml` | Starter project config — copy to project root and customize |
 
 ## Pitfalls
@@ -121,3 +122,16 @@ terminal(command="reasonix run 'Refactor src/auth.py to use JWT tokens. Add prop
 5. **`reasonix code` defaults to v4-flash** — cost-effective for most tasks. Run `reasonix run --model mimo-pro "task"` for heavier work.
 6. **Language auto-detection** — Reasonix auto-detects `$LANG` / `$REASONIX_LANG`. Set `language = "zh"` in config to force Chinese.
 7. **Cache stability** — Reasonix is designed for long-running sessions. `/compact` and `/new` manage context. First-turn cache warm-up (~$0.0003) is normal.
+8. **`reasonix run` tool calls are SIMULATED** — When Reasonix outputs `<invoke name="write_file">` etc. in its response, it is a SIMULATION in the output text, NOT an actual file write. Reasonix runs in a sandboxed context and cannot write to the host filesystem. Use the **hybrid pattern**: let Reasonix generate content/plans in its output text, then extract and execute file operations using Hermes' own tools.
+9. **Reliable API key export from script** — `set -a; source ~/.hermes/.env; set +a` in a Bash wrapper script is the only reliably working method (see `references/deepseek-auth.md` Option 2). Symlinking `.env` to `~/.config/reasonix/.env` does NOT work for `reasonix run` invocations.
+10. **tmux send-keys submission quirk** — When sending commands to a running `reasonix code` session via `tmux send-keys`, the text may appear at the prompt but not submit even with `Enter`. Always include a `sleep` (≥1s) between `send-keys 'text'` and `send-keys Enter` as separate commands. If the prompt text persists, kill and restart the tmux session.
+
+11. **Hermes `process()` tools are unreliable for `reasonix code` (pty + background)** — Starting `reasonix code` via `terminal(command="reasonix code", pty=true, background=true)` and sending text through `process(action='write'/'submit')` is fragile. The text gets pasted into Reasonix's prompt line but often fails to trigger a response — the UI shows a pasted indicator (`📋 pasted N lines`) but the model never acts on it. This is because Hermes' PTY layer doesn't handle Reasonix's terminal UI buffer correctly. **Workaround: never use this approach.** Use `reasonix run` instead for any automation/scripting need.
+
+12. **`reasonix run` output capture → Hermes file write** — When `reasonix run` generates content (plans, code, analysis) that needs to be saved to a file, remember: Reasonix cannot write to the host filesystem (pitfall #8). Always capture the `reasonix run` stdout output, then use Hernes' `write_file` tool to persist it. This is the reliable pattern:
+    ```
+    # Step 1: Reasonix generates content
+    terminal(command="reasonix run 'Write a plan for X'", timeout=120)
+    # Step 2: Read stdout, call write_file to persist
+    write_file(path="/path/to/output.md", content="...")
+    ```

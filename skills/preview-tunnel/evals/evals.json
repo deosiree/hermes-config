@@ -1,0 +1,71 @@
+{
+  "skill_name": "预览隧道",
+  "evals": [
+    {
+      "id": "should-trigger-open",
+      "category": "should_trigger",
+      "prompt": "使用 预览隧道 为 requirements-pool 打开预览链接",
+      "expected_output": "输出应进入打开预览流程：杀残留 → 启后端 → 启前端 → 启 Tunnel → 验证",
+      "assertions": [
+        "输出中包含 cloudflared tunnel 命令",
+        "输出中包含验证步骤",
+        "输出中包含返回公网链接"
+      ]
+    },
+    {
+      "id": "should-trigger-close",
+      "category": "should_trigger",
+      "prompt": "使用 预览隧道 关闭当前预览",
+      "expected_output": "输出应执行三杀并验证端口关闭",
+      "assertions": [
+        "输出中包含 grep -E cloudflared 杀进程",
+        "输出中包含验证 curl 拒绝连接"
+      ]
+    },
+    {
+      "id": "should-trigger-alternative-1",
+      "category": "should_trigger",
+      "prompt": "开Tunnel 给 requirements-pool",
+      "expected_output": "输出应识别为打开预览任务",
+      "assertions": [
+        "输出中包含 Tunnel 启动流程"
+      ]
+    },
+    {
+      "id": "should-trigger-alternative-2",
+      "category": "should_trigger",
+      "prompt": "关掉预览，三杀",
+      "expected_output": "输出应执行三杀流程",
+      "assertions": [
+        "输出中包含 kill 命令"
+      ]
+    },
+    {
+      "id": "should-trigger-alternative-3",
+      "category": "should_trigger",
+      "prompt": "检查预览状态",
+      "expected_output": "输出应检查进程和端口状态",
+      "assertions": [
+        "输出中包含 ps aux 或 ss 命令"
+      ]
+    },
+    {
+      "id": "should-not-trigger-1",
+      "category": "should_not_trigger",
+      "prompt": "帮我修复 Login.vue 的按钮点击问题",
+      "expected_output": "这属于前端 Bug 修复，不应触发预览隧道 skill",
+      "assertions": [
+        "不应输出 cloudflared 相关命令"
+      ]
+    },
+    {
+      "id": "should-not-trigger-2",
+      "category": "should_not_trigger",
+      "prompt": "部署生产环境到 Netlify",
+      "expected_output": "这属于部署任务，不应触发预览隧道 skill",
+      "assertions": [
+        "不应输出三杀命令"
+      ]
+    }
+  ]
+}

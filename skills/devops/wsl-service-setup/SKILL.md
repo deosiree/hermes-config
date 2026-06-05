@@ -158,8 +158,20 @@ password or suggesting manual steps.
 
 ## Step 3: Windows auto-start for WSL
 
-Create a VBS script in the Windows startup folder. This launches WSL
-silently without flashing a command window:
+⚠️ **Critical: the Startup folder only runs after a user logs in.**
+If Windows boots to a login screen and nobody logs in, the script below
+does NOT run. This means WSL/Hermes stays offline until someone
+physically logs into Windows. The gap between Windows boot and WSL
+start can be hours on a cold boot.
+
+You have **two approaches** — choose based on your setup:
+
+### Approach A (simple): VBS script + auto-login
+
+Use when: dedicated mini PC that's always on, single user.
+Tradeoff: exposes Windows to anyone with physical access.
+
+#### A1. VBS script in Startup folder
 
 ```vbs
 CreateObject("WScript.Shell").Run "wsl -d Ubuntu", 0, False
@@ -170,10 +182,70 @@ Save to (replace `deii` with your Windows username):
 C:\Users\deii\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\start-wsl.vbs
 ```
 
-Alternatively, use a **Windows Scheduled Task** (more configurable):
-- Trigger: At logon
-- Action: Start program `wsl.exe` with arguments `-d Ubuntu`
-- Run with highest privileges (optional)
+#### A2. Enable auto-login
+
+For Windows 10 / pre-2024 Windows 11 with the checkbox:
+```
+Win+R → netplwiz → uncheck "Users must enter a user name and password"
+→ enter password twice → OK
+```
+
+For newer Windows 11 (no checkbox in netplwiz):
+```powershell
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AutoAdminLogon /t REG_SZ /d 1 /f
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName /t REG_SZ /d Administrator /f
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword /t REG_SZ /d "YOUR_PASSWORD" /f
+```
+
+To undo auto-login:
+```powershell
+reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AutoAdminLogon /f
+reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword /f
+```
+
+### Approach B (robust): Scheduled Task at system startup
+
+Use when: shared machine, server, or you want Hermes online even before
+anyone logs in. Runs as SYSTEM, no login required.
+
+**IMPORTANT pitfall:** You CANNOT create this task from inside WSL — the
+Windows permission boundary blocks it. You must prepare a `.bat` file
+on the Windows desktop and ask the user to **right-click → Run as
+Administrator**.
+
+```batch
+schtasks /Create /TN "StartWSL-Hermes" /TR "wsl.exe -d Ubuntu" /SC ONSTART /RL HIGHEST /RU SYSTEM /F
+```
+
+Verify:
+```batch
+schtasks /Query /TN "StartWSL-Hermes" /V
+```
+
+### Pitfall: GBK encoding for .bat files written from WSL
+
+When writing Windows batch files from within WSL, `write_file` uses
+UTF-8. Windows CMD expects GBK for Chinese characters and will show
+garbled text. **Fix:** use Python with explicit GBK encoding:
+
+```python
+with open('/mnt/c/Users/.../script.bat', 'w', encoding='gbk') as f:
+    f.write(content)
+```
+
+Always include `chcp 65001 >nul` as the first line of a .bat file that
+mixes Chinese and commands — this switches CMD to UTF-8 mode. But even
+with that, direct `write_file` in UTF-8 will show garbled Chinese in
+CMD; the Python `encoding='gbk'` approach is the reliable fix.
+
+### Approach comparison
+
+| Aspect | A (VBS + auto-login) | B (Scheduled Task) |
+|--------|----------------------|--------------------|
+| Needs login | ✅ auto-login must be set | ❌ runs as SYSTEM |
+| Security | Less (auto-login) | Better (no creds stored) |
+| Setup effort | Low (one-time reg) | Medium (run .bat as admin) |
+| Best for | Dedicated home mini PC | Shared/server machine |
 
 ## Step 4: Verify the chain
 

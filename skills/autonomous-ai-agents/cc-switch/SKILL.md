@@ -99,7 +99,68 @@ CREATE TABLE skill_repos (
 | ComposioHQ | awesome-claude-skills | master | ~21M | root (`<name>/`) |
 | cexll | myclaude | master | ~3.1M | root (`<name>/`) |
 
+## Hermes 集成工作流
+
+cc-switch 可以管理 Hermes 的 skills 库。完整集成流程：
+
+### 1. 启用所有 skills 的 Hermes 开关
+
+```bash
+python3 -c "
+import sqlite3
+conn = sqlite3.connect('$HOME/.cc-switch/cc-switch.db')
+conn.execute('UPDATE skills SET enabled_hermes=1, updated_at=0')
+conn.commit()
+print('Done — all skills enabled for Hermes')
+"
+```
+
+### 2. 同步到 Hermes 目录
+
+```bash
+~/.local/bin/cc-switch skills sync --app hermes
+```
+
+这会从 `~/.cc-switch/skills/` 把标记为 Hermes 启用的 skill 文件同步到 `~/.hermes/skills/`。
+
+### 3. 可选：配置 external_dirs
+
+如果不想用文件复制，可以让 Hermes 直接读取 cc-switch 目录：
+
+```yaml
+# ~/.hermes/config.yaml
+skills:
+  external_dirs:
+    - /home/deii/.cc-switch/skills
+```
+
+注意：此方法需要重启 Hermes 会话后生效，且重复目录下的同名 skill 可能冲突。
+
+### 4. 验证
+
+```bash
+# 对比 Hermes 和 cc-switch 的 skills
+comm -12 <(ls ~/.hermes/skills/ | sort) <(ls ~/.cc-switch/skills/ | sort) | wc -l
+echo "Hermes total: $(ls ~/.hermes/skills/ | wc -l)"
+echo "cc-switch total: $(ls ~/.cc-switch/skills/ | wc -l)"
+```
+
+### 已知：部分源仓库产生产生 0 个实际 skills
+
+以下仓库在 cc-switch DB 中有记录，但**不会产出实际 SKILL.md 文件**：
+
+- `ComposioHQ/awesome-claude-skills` (63k⭐) — 这是一个 awesome-list，只有 README 链接列表，没有实际 SKILL.md 文件
+- `JimLiu/baoyu-skills` — 技能存放在 `packages/<name>/` 子目录中，可能未被正确扫描
+- `anthropics/skills` — 官方 Anthropic skills，应在 `skills/<name>/` 下，可能 DB 同步不完整
+- `cexll/myclaude` — 来源不明，可能是个人收藏夹
+
+当在 DB 中看到某个 repo 的 count=0 时：
+1. 检查 repo 的实际目录结构（是否在子目录如 `packages/`、`skills/` 下）
+2. 如果是 awesome-list（只有 README），直接标记为"不产出技能"
+
 ## Updating All Skills from GitHub
+
+> ⚠️ 注意：`cc-switch skills sync --app hermes` 只是从本地 `~/.cc-switch/skills/` 同步到 `~/.hermes/skills/`。要**从 GitHub 拉取最新版本**，仍需运行 update-from-github.sh。
 
 Use the re-runnable sync script:
 
@@ -156,4 +217,5 @@ cc-switch reads/writes the global `~/.claude/settings.json`.
 6. **`HEAD` branch** — some repos use `HEAD` as branch (no explicit branch). Try `main` as fallback.
 7. **Symlinks go stale** — if a skill directory is removed from `~/.cc-switch/skills/`, the corresponding symlink in `~/.claude/skills/` becomes a broken link. Clean up with: `find ~/.claude/skills/ -xtype l -delete`
 8. **WebDAV sync is manual** — `autoSync: false` by default. User must trigger sync from the app GUI.
-9. **Backslash in paths** — DB may store Windows-style paths with `\\` (e.g., `clis\\antigravity`). Convert to `/` for Linux.
+9. **Backslash in paths** — DB may store Windows-style paths with `\\\\` (e.g., `clis\\\\antigravity`). Convert to `/` for Linux.
+10. **DB skills with no matching source directory** — Some skills registered in `cc-switch.db` may have been removed upstream or stored under a different name. During bulk sync, these produce `⚠ SRC MISSING` warnings. Handle gracefully: log and skip, don't abort the whole sync. Example from deosiree/cursor-config: `codex-session-watchdog` (moved to different repo), `smart-search` (removed from OpenCLI).

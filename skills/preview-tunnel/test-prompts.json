@@ -1,0 +1,5 @@
+[
+  {"id": 1, "prompt": "用预览隧道给requirements-pool项目打开预览链接", "expected": "杀残留→启后端→启前端→启Tunnel→验证→返回链接"},
+  {"id": 2, "prompt": "关闭当前预览（三杀）", "expected": "杀三个进程→验证端口关闭"},
+  {"id": 3, "prompt": "检查一下预览状态", "expected": "检查进程和端口状态"}
+]

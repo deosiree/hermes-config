@@ -59,3 +59,7 @@ Use `patch` for focused note changes when the current content gives you stable c
 ## Wikilinks
 
 Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these to link related content.
+
+## Web Clipping
+
+To clip a web page (URL) into the Obsidian vault as a markdown note, see [`references/web-clipping.md`](references/web-clipping.md). This covers curl + Python extraction for WeChat articles, blogs, and general websites, with pitfalls and fallback strategies.

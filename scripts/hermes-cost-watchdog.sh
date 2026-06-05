@@ -3,7 +3,7 @@
 # Called by cron every 6 hours. Checks $1 thresholds and monthly rollover.
 # Stdout is delivered verbatim to the user (no_agent mode).
 
-SCRIPT="$HOME/.hermes/skills/hermes-cost-tracker/scripts/track-cost.py"
+SCRIPT="$HOME/.hermes/skills/devops/llm-cost-tracking/scripts/track-cost.py"
 
 # Run alert check
 ALERT_OUTPUT=$("$SCRIPT" --alert 2>&1)

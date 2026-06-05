@@ -1,0 +1,3 @@
+# 默认：本地中文模式
+name: 预览隧道
+description: 当需要通过 Cloudflare Tunnel 为本地开发服务创建公网可访问的预览链接，或关闭已有预览链接时使用。

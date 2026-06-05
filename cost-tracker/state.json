@@ -1,0 +1,13 @@
+{
+  "total_input_tokens": 3846983,
+  "total_output_tokens": 667953,
+  "total_cost_usd": 0.5183,
+  "last_alert_threshold": 0,
+  "month": "2026-06",
+  "month_input_tokens": 0,
+  "month_output_tokens": 0,
+  "month_cost_usd": 0.0,
+  "month_alert_sent": false,
+  "last_checked_at": "2026-06-05T13:16:00.831138",
+  "pricing_version": "1.0"
+}

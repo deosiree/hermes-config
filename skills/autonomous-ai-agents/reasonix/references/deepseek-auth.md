@@ -1,52 +1,71 @@
-# DeepSeek API Key Setup for Reasonix
+# DeepSeek API Key — Reasonix Auth Setup
 
-Reasonix loads the DeepSeek API key from the environment via `api_key_env = "DEEPSEEK_API_KEY"` (set in `reasonix.toml` or `~/.config/reasonix/config.toml`).
+Reasonix needs `DEEPSEEK_API_KEY` to operate. Three setup options:
 
-## Default Config (auto-created by `reasonix setup`)
+## Option 1: Symlink Hermes .env (Recommended)
 
-```
-~/.config/reasonix/config.toml    # User-level config
-```
-
-## Key Resolution Order
-
-1. **Environment variable** `DEEPSEEK_API_KEY` — checked at runtime
-2. **`.env` file** in the Reasonix config directory (`~/.config/reasonix/.env`)
-
-## Hermes Integration
-
-The DeekSeek API key is already stored in `~/.hermes/.env` as:
-```
-DEEPSEEK_API_KEY=sk-...
-```
-
-To make it available to Reasonix automatically:
-
-**Option A: Symlink (recommended)**
 ```bash
 ln -sf ~/.hermes/.env ~/.config/reasonix/.env
 ```
 
-**Option B: Copy key value**
-```bash
-grep '^DEEPSEEK_API_KEY=' ~/.hermes/.env > ~/.config/reasonix/.env
-```
+Reasonix reads `.env` from its config directory automatically when `api_key_env` is set in `config.toml`.
 
-**Option C: Add to shell profile**
-```bash
-echo 'export $(grep "^DEEPSEEK_API_KEY=" ~/.hermes/.env)' >> ~/.bashrc
-```
+**Note:** This does NOT work for `reasonix run` launched from a script — Reasonix will report `api key not set`. For script-based invocation, use the source approach below.
 
-## Verification
+## Option 2: Source Hermes .env in a wrapper script (script-safe)
+
+Create a helper script that sources Hermes' environment before calling Reasonix:
 
 ```bash
-reasonix doctor          # check all deps
-reasonix run "hi"        # quick smoke test
+#!/bin/bash
+set -e
+set -a; source /home/deii/.hermes/.env; set +a
+cd /path/to/project
+exec reasonix run "$@"
 ```
 
-Expected output:
-```
-— turns:1 cache:0.0% cost:$0.0003xx save-vs-claude:95.5%
+Use it:
+```bash
+/path/to/rr.sh 'your task description'
 ```
 
-If `DEEPSEEK_API_KEY is not set` appears, the key isn't reaching Reasonix — run one of the options above.
+This is the most reliable method for automation scripts and cron jobs.
+
+## Option 3: Copy key to Reasonix .env
+
+```bash
+grep '^DEEPSEEK_API_KEY=*** ~/.hermes/.env > ~/.config/reasonix/.env
+```
+
+## Option 4: Add to shell profile
+
+```bash
+echo 'export DEEPSEEK_API_KEY=*** ~/.bashrc
+```
+
+## Verify
+
+```bash
+reasonix run "Reply OK"
+# → Should print "OK" with cost line
+```
+
+## Config Reference
+
+`~/.config/reasonix/config.toml`:
+```toml
+default_model = "deepseek-flash"
+
+[[providers]]
+name        = "deepseek-flash"
+kind        = "openai"
+base_url    = "https://api.deepseek.com"
+model       = "deepseek-v4-flash"
+api_key_env = "DEEPSEEK_API_KEY"
+
+[tools]
+enabled = []
+
+[permissions]
+mode = "allow"
+```
