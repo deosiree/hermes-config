@@ -9,12 +9,22 @@ description: 智能任务分发引擎。编码/问答/分析类任务自动路�
 
 ## 核心理念
 
+```mermaid
+flowchart TD
+    User[用户提问] --> Classify{classify()}
+    Classify -->|orchestration| Hermes[Hermes 主模型<br/>轻量回复]
+    Classify -->|code/qa/analysis| Check{is_available?}
+    Check -->|否| Hermes
+    Check -->|是| Loaded{已有 skill?}
+    Loaded -->|有| Bridge[skill-bridge 同步<br/>SKILL.md → .skills/]
+    Loaded -->|无| Dispatch[dispatch]
+    Bridge --> Dispatch
+    Dispatch --> Reasonix[reasonix run<br/>cache >55% after warmup]
+    Reasonix -->|成功| Reply[整理输出 → 回复用户]
+    Reasonix -->|失败| Fallback[hermes_fallback<br/>Hermes 主模型兜底]
 ```
-用户提问
-  → dispatcher intent detection（零 LLM 规则引擎）
-    → 'code'|'qa'|'analysis'  → reasonix run（重推理在 Reasonix 里）
-    → 'orchestration'          → Hermes 主模型（轻量回复）
-```
+
+**关键约束**：每次 decision point 使用 `classify()`（零 LLM 规则引擎），不消耗 token。reasonix 不可用时透明 fallback，零侵入。
 
 ## 前置条件
 
@@ -80,18 +90,24 @@ bash ~/.hermes/skills/devops/reasonix-dispatcher/scripts/skill-bridge.sh \
 当收到用户消息时，按以下顺序决策：
 
 ```
-1. classify(query)
+📋 classify(query) → 记录 intent
    → 'orchestration' → 跳过 Reasonix，走 Hermes 主模型
+
+🔴 CHECKPOINT：确认 intent 为 'code'|'qa'|'analysis' 后，
+   才继续进入 Reasonix 路由；否则静默走 Hermes
+
    → 'code' | 'qa' | 'analysis':
-     2. 检查 is_available()
-        → False → 回退 Hermes
-        → True:
-          3. 检查当前是否已加载任何 skill
-             → 有 → skill-bridge 同步 + dispatch(query, loaded_skills=...)
-             → 无 → dispatch(query, loaded_skills=None)
-          4. 检查 result["route"]:
-             → 'reasonix' → 用 result["reasonix_output"] 回复用户
-             → 'hermes_fallback' → 走 Hermes 主模型兜底
+     1. 检查 is_available()
+        → False → 回退 Hermes（零侵入）
+     2. 检查当前是否已加载任何 skill
+        → 有 → skill-bridge 同步 + dispatch(query, loaded_skills=...)
+        → 无 → dispatch(query, loaded_skills=None)
+     
+     🛑 STOP：dispatch 返回后验证 result["route"]
+     
+     3. 检查 result["route"]:
+        → 'reasonix' → 用 result["reasonix_output"] 回复用户
+        → 'hermes_fallback' → 走 Hermes 主模型兜底
 ```
 
 ## 失败处理
@@ -101,8 +117,11 @@ bash ~/.hermes/skills/devops/reasonix-dispatcher/scripts/skill-bridge.sh \
 | reasonix 未安装 | `is_available()` 返回 False | 静默回退 Hermes，不报错 |
 | reasonix run 超时（>180s） | 中断执行，返回 `route: hermes_fallback` | 走 Hermes 主模型处理 |
 | reasonix run 非零退出 | `[WARN]` 输出到 stderr | `route: hermes_fallback` |
+| reasonix 返回空输出 | 检查 stderr 是否有实际错误 | 空输出时走 Hermes 再试一次 |
 | skill SKILL.md 找不到 | 跳过 skill 桥接（仍走纯 Reasonix） | 不影响主流程 |
 | dispatcher 内部异常 | catch-all，不崩溃 | `route: hermes` + error 字段 |
+| 网络/代理问题（reasonix 超时级联） | 重试 1 次（总计 timeout=180s） | 仍失败 → `hermes_fallback` |
+| `classify()` 误判（orchestration 错判为 code） | 非破坏性——最多多花一次编排 token | 用户不会感知异常 |
 
 ## 不做什么
 
@@ -114,6 +133,7 @@ bash ~/.hermes/skills/devops/reasonix-dispatcher/scripts/skill-bridge.sh \
 | 忽略 Reasonix 原生 skill 机制 | `/skill <name>` 是 Reasonix 原生能力，应该用 |
 | 多个任务塞进同一 reasonix run | 混在一起 → cache 失效 |
 | 修改 Hermes system prompt 动态内容 | 破坏 DeepSeek 字节级 prefix cache |
+| 在 reasonix run task 里混入 WSL 特有路径 | Reasonix 可能在其他环境执行，路径不通用 |
 
 ## 关联文件
 
