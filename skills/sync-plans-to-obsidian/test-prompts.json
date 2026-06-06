@@ -1,0 +1,5 @@
+[
+  {"id": 1, "prompt": "沉淀到 Obsidian", "expected": "加载 sync-plans-to-obsidian 技能，执行同步脚本"},
+  {"id": 2, "prompt": "翻翻 Open WebUI 的 Plan", "expected": "加载 sync-plans-to-obsidian 技能，从 Wiki 读取 Plan"},
+  {"id": 3, "prompt": "帮我修这个 bug", "expected": "不触发 sync-plans-to-obsidian，走全栈开发"}
+]

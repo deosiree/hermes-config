@@ -1,0 +1,5 @@
+[
+  {"id": 1, "prompt": "我有个新项目requirements-pool，克隆到哪？", "expected": "加载路径规范→定位到Repertory/personal/"},
+  {"id": 2, "prompt": "规范类skill到底指什么？", "expected": "加载设计哲学→解释SOUL vs Skills分工"},
+  {"id": 3, "prompt": "怎么把WSL里的项目搬去Windows？", "expected": "加载跨文件系统搬迁→git.exe clone流程"}
+]
