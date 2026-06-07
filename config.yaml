@@ -843,6 +843,7 @@ x_search:
   timeout_seconds: 180
   retries: 2
 secrets:
+  travily_api_key: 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
   bitwarden:
     enabled: false
     access_token_env: BWS_ACCESS_TOKEN
