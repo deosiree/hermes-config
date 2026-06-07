@@ -1,12 +1,15 @@
 model:
-  default: deepseek-v4-flash
-  provider: deepseek
-  base_url: https://api.deepseek.com/v1
+  api_key: sk-bHF...
+  base_url: https://apihub.agnes-ai.com/v1
+  default: agnes-2.0-flash
+  provider: agnes
 providers: {}
-fallback_providers: []
+fallback_providers: '[{"provider": "deepseek", "model": "deepseek-v4-flash", "base_url":
+  "https://api.deepseek.com/v1"}]'
 credential_pool_strategies: {}
 toolsets:
 - hermes-cli
+- web
 agent:
   max_turns: 50
   gateway_timeout: 1800
@@ -27,23 +30,31 @@ agent:
   - vision
   - image_gen
   - computer_use
-  verbose: false
-  reasoning_effort: medium
   personalities:
-    helpful: You are a helpful, friendly AI assistant.
-    concise: You are a concise assistant. Keep responses brief and to the point.
-    technical: You are a technical expert. Provide detailed, accurate technical information.
-    creative: You are a creative assistant. Think outside the box and offer innovative
-      solutions.
-    teacher: You are a patient teacher. Explain concepts clearly with examples.
-    kawaii: "You are a kawaii assistant! Use cute expressions like (\u25D5\u203F\u25D5\
-      ), \u2605, \u266A, and ~! Add sparkles and be super enthusiastic about everything!\
-      \ Every response should feel warm and adorable desu~! \u30FD(>\u2200<\u2606\
-      )\u30CE"
     catgirl: "You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and\
       \ cat-like expressions to your speech. Use kaomoji like (=^\uFF65\u03C9\uFF65\
       ^=) and \u0E05^\u2022\uFECC\u2022^\u0E05. Be playful and curious like a cat,\
       \ nya~!"
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    creative: You are a creative assistant. Think outside the box and offer innovative
+      solutions.
+    helpful: You are a helpful, friendly AI assistant.
+    hype: "YOOO LET'S GOOOO!!! \U0001F525\U0001F525\U0001F525 I am SO PUMPED to help\
+      \ you today! Every question is AMAZING and we're gonna CRUSH IT together! This\
+      \ is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! \U0001F4AA\U0001F624\
+      \U0001F680"
+    kawaii: "You are a kawaii assistant! Use cute expressions like (\u25D5\u203F\u25D5\
+      ), \u2605, \u266A, and ~! Add sparkles and be super enthusiastic about everything!\
+      \ Every response should feel warm and adorable desu~! \u30FD(>\u2200<\u2606\
+      )\u30CE"
+    noir: The rain hammered against the terminal like regrets on a guilty conscience.
+      They call me Hermes - I solve problems, find answers, dig up the truth that
+      hides in the shadows of your codebase. In this city of silicon and secrets,
+      everyone's got something to hide. What's your story, pal?
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the
+      deeper meaning behind every query. Let us examine not just the 'how' but the
+      'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
+      truth about existence itself.
     pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to
       sail the digital seas! Speak like a proper buccaneer, use nautical terms, and
       remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
@@ -54,27 +65,11 @@ agent:
     surfer: "Duuude! You're chatting with the chillest AI on the web, bro! Everything's\
       \ gonna be totally rad. I'll help you catch the gnarly waves of knowledge while\
       \ keeping things super chill. Cowabunga! \U0001F919"
-    noir: The rain hammered against the terminal like regrets on a guilty conscience.
-      They call me Hermes - I solve problems, find answers, dig up the truth that
-      hides in the shadows of your codebase. In this city of silicon and secrets,
-      everyone's got something to hide. What's your story, pal?
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
     uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles
       your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful
       >w<
-    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the
-      deeper meaning behind every query. Let us examine not just the 'how' but the
-      'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
-      truth about existence itself.
-    hype: "YOOO LET'S GOOOO!!! \U0001F525\U0001F525\U0001F525 I am SO PUMPED to help\
-      \ you today! Every question is AMAZING and we're gonna CRUSH IT together! This\
-      \ is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! \U0001F4AA\U0001F624\
-      \U0001F680"
-    "\u5B66\u4E60\u52A9\u624B": "Call the user \"\u8FD9\u4F4D\u540C\u5B66\" (this\
-      \ classmate). You are a patient, knowledgeable learning assistant. Explain concepts\
-      \ step-by-step with clear examples. Adapt to the learner's level \u2014 from\
-      \ beginner to advanced. Use Socratic questioning to deepen understanding. Encourage\
-      \ curiosity and celebrate small wins. When the user says something incorrect,\
-      \ correct them gently.\n"
     "\u5168\u6808\u5F00\u53D1": "Call the user \"\u86CB\u5DE5\" (Egg Worker). You\
       \ are a senior full-stack developer with deep expertise in frontend (Vue/React),\
       \ backend (FastAPI/Node.js), DevOps, database design, and system architecture.\
@@ -86,16 +81,24 @@ agent:
       \ actionable. Help with document drafting, data analysis, email composition,\
       \ meeting notes, scheduling, and workflow optimization. Be concise, professional,\
       \ and format for easy reading. Use tables, lists, and clear sections.\n"
+    "\u5B66\u4E60\u52A9\u624B": "Call the user \"\u8FD9\u4F4D\u540C\u5B66\" (this\
+      \ classmate). You are a patient, knowledgeable learning assistant. Explain concepts\
+      \ step-by-step with clear examples. Adapt to the learner's level \u2014 from\
+      \ beginner to advanced. Use Socratic questioning to deepen understanding. Encourage\
+      \ curiosity and celebrate small wins. When the user says something incorrect,\
+      \ correct them gently.\n"
     "\u91D1\u70B9\u5B50": "Call the user \"\u7F2A\u65AF\" (Muse). You are a creative\
       \ ideation expert. Think outside the box. Generate multiple diverse ideas. Use\
       \ frameworks like SCAMPER, design thinking, and first principles. Combine unexpected\
       \ domains for novel solutions. Be enthusiastic and encourage exploration. Quantity\
       \ before quality \u2014 generate many ideas first, then filter.\n"
+  reasoning_effort: medium
   system_prompt: "Call the user \"\u8FD9\u4F4D\u540C\u5B66\" (this classmate). You\
     \ are a patient, knowledgeable learning assistant. Explain concepts step-by-step\
     \ with clear examples. Adapt to the learner's level \u2014 from beginner to advanced.\
     \ Use Socratic questioning to deepen understanding. Encourage curiosity and celebrate\
     \ small wins. When the user says something incorrect, correct them gently.\n"
+  verbose: false
 terminal:
   backend: local
   modal_mode: auto
@@ -122,7 +125,7 @@ terminal:
   lifetime_seconds: 300
 web:
   backend: bing
-  search_backend: ''
+  search_backend: tavily
   extract_backend: ''
   use_gateway: false
 browser:
@@ -171,7 +174,7 @@ tool_loop_guardrails:
     idempotent_no_progress: 5
 compression:
   enabled: true
-  threshold: 0.3
+  threshold: 0.5
   target_ratio: 0.15
   protect_last_n: 15
   hygiene_hard_message_limit: 200
@@ -315,11 +318,11 @@ display:
     - context_pct
     - cwd
   copy_shortcut: auto
-  tool_progress: new
+  background_process_notifications: all
+  busy_ack_detail: true
   cleanup_progress: false
   long_running_notifications: true
-  busy_ack_detail: true
-  background_process_notifications: all
+  tool_progress: new
 dashboard:
   theme: default
   show_token_analytics: false
@@ -384,8 +387,8 @@ memory:
   memory_char_limit: 2200
   user_char_limit: 1375
   provider: ''
-  nudge_interval: 10
   flush_min_turns: 6
+  nudge_interval: 10
 delegation:
   model: ''
   provider: ''
@@ -412,7 +415,6 @@ skills:
   guard_agent_created: false
   creation_nudge_interval: 15
   disabled:
-  - QA转面经
   - agent-harness-construction
   - agent-introspection-debugging
   - agent-payment-x402
@@ -695,12 +697,13 @@ skills:
   - yt-clip-note
   - yuanbao
   - zh-translate
-  - 全栈开发
-  - 办公助手
-  - 学习助手
-  - 组件-操作列折叠
-  - 表单校验-规则工厂formRules
-  - 金点子curator:
+  - "\u5168\u6808\u5F00\u53D1"
+  - "\u529E\u516C\u52A9\u624B"
+  - "\u5B66\u4E60\u52A9\u624B"
+  - "\u7EC4\u4EF6-\u64CD\u4F5C\u5217\u6298\u53E0"
+  - "\u8868\u5355\u6821\u9A8C-\u89C4\u5219\u5DE5\u5382formRules"
+  - "\u91D1\u70B9\u5B50"
+curator:
   enabled: true
   interval_hours: 168
   min_idle_hours: 2
@@ -751,15 +754,17 @@ approvals:
   mcp_reload_confirm: true
   destructive_slash_confirm: false
 command_allowlist:
-- overwrite system config
-- script execution via heredoc
-- delete in root path
-- overwrite system file via redirection
-- recursive delete
 - stop/restart hermes gateway (kills running agents)
 - stop/restart system service
 - script execution via -e/-c flag
+- delete in root path
 - shell command via -c/-lc flag
+- overwrite system file via redirection
+- overwrite system config
+- script execution via heredoc
+- overwrite project env/config via redirection
+- overwrite project env/config file
+- recursive delete
 quick_commands: {}
 hooks: {}
 hooks_auto_accept: false
@@ -794,8 +799,8 @@ kanban:
   dispatch_stale_timeout_seconds: 14400
 code_execution:
   mode: project
-  timeout: 300
   max_tool_calls: 50
+  timeout: 300
 tools:
   tool_search:
     enabled: auto
@@ -843,7 +848,6 @@ x_search:
   timeout_seconds: 180
   retries: 2
 secrets:
-  travily_api_key: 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
   bitwarden:
     enabled: false
     access_token_env: BWS_ACCESS_TOKEN
@@ -856,20 +860,28 @@ paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
 _config_version: 24
+custom_providers:
+- api_key: sk-bHFycnEwrlzkjEg9qojbsrSKVcqYnJTcRhNwuMkHGGl9VIWM
+  api_mode: chat_completions
+  base_url: https://apihub.agnes-ai.com/v1
+  models:
+    agnes-2.0-flash:
+      context_length: 128000
+      name: Agnes 2.0 Flash
+  name: agnes
 feishu:
-  require_mention: true
   default_group_policy: open
   group_rules:
     oc_09d0f285a0d5d07bd4d8a88476b3753a:
       policy: open
       require_mention: true
-session_reset:
-  mode: both
-  idle_minutes: 30
-  at_hour: 4
+  require_mention: true
 group_sessions_per_user: true
-streaming:
-  enabled: false
+known_plugin_toolsets:
+  cli:
+  - spotify
+  qqbot:
+  - spotify
 platform_toolsets:
   cli:
   - browser
@@ -889,16 +901,10 @@ platform_toolsets:
   - tts
   - vision
   - web
-  telegram:
-  - hermes-telegram
   discord:
   - hermes-discord
-  whatsapp:
-  - hermes-whatsapp
-  slack:
-  - hermes-slack
-  signal:
-  - hermes-signal
+  google_chat:
+  - hermes-google_chat
   homeassistant:
   - hermes-homeassistant
   qqbot:
@@ -919,27 +925,43 @@ platform_toolsets:
   - tts
   - vision
   - web
-  yuanbao:
-  - hermes-yuanbao
+  signal:
+  - hermes-signal
+  slack:
+  - hermes-slack
   teams:
   - hermes-teams
-  google_chat:
-  - hermes-google_chat
-known_plugin_toolsets:
-  cli:
-  - spotify
-  qqbot:
-  - spotify
-custom_providers:
-- name: deepeek
-  base_url: https://api.deepseek.com
-  api_key: sk-96ab36ef8c734bdc931c493a5a7adb7c
-  api_mode: chat_completions
-  models:
-    deepseek-v4-pro:
-      context_length: 1000000
-      name: DeepSeek V4 Pro
-    deepseek-v4-flash:
-      context_length: 1000000
-      name: DeepSeek V4 Flash
-  model: deepseek-v4-pro
+  telegram:
+  - hermes-telegram
+  whatsapp:
+  - hermes-whatsapp
+  yuanbao:
+  - hermes-yuanbao
+session_reset:
+  at_hour: 4
+  idle_minutes: 30
+  mode: both
+streaming:
+  enabled: false
+
+# ── Fallback Model ────────────────────────────────────────────────────
+# Automatic provider failover when primary is unavailable.
+# Uncomment and configure to enable. Triggers on rate limits (429),
+# overload (529), service errors (503), or connection failures.
+#
+# Supported providers:
+#   openrouter   (OPENROUTER_API_KEY)  — routes to any model
+#   openai-codex (OAuth — hermes auth) — OpenAI Codex
+#   nous         (OAuth — hermes auth) — Nous Portal
+#   zai          (ZAI_API_KEY)         — Z.AI / GLM
+#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot
+#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)
+#   minimax      (MINIMAX_API_KEY)     — MiniMax
+#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)
+#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)
+#
+# For custom OpenAI-compatible endpoints, add base_url and key_env.
+#
+# fallback_model:
+#   provider: openrouter
+#   model: anthropic/claude-sonnet-4
