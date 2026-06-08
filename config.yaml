@@ -408,7 +408,7 @@ goals:
   max_turns: 20
 skills:
   external_dirs:
-  - /root/.cc-switch/skills
+  - /home/hy/.cc-switch/skills
   template_vars: true
   inline_shell: false
   inline_shell_timeout: 10

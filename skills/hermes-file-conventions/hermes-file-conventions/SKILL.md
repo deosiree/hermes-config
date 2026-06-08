@@ -99,5 +99,5 @@ WSL:      /mnt/c/Documents/Repertory/
 ```bash
 ls -la /mnt/c/Documents/Repertory/personal/your-project
 ls -la .hermes/plans/ | head -10
-ls -la /root/*.md 2>/dev/null && echo "⚠️ 发现 root 目录散落文件" || echo "✅ root 干净"
+ls -la /home/hy/*.md 2>/dev/null && echo "⚠️ 发现 root 目录散落文件" || echo "✅ root 干净"
 ```

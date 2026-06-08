@@ -36,19 +36,19 @@ print(f'已启用: {after}/{after} ✅')
 
 ### 3. 配置 Hermes config 挂载 external_dirs
 
-检查 `~/.hermes/config.yaml` 中 `skills.external_dirs` 是否包含 `/root/.cc-switch/skills`，如果没有则添加：
+检查 `~/.hermes/config.yaml` 中 `skills.external_dirs` 是否包含 `/home/hy/.cc-switch/skills`，如果没有则添加：
 
 ```yaml
 skills:
   external_dirs:
-    - /root/.cc-switch/skills
+    - /home/hy/.cc-switch/skills
   template_vars: true
 ```
 
 `~/.hermes/config.yaml` 是受保护文件，`patch` 工具可能拒绝修改，改用 `sed -i` 写入：
 
 ```bash
-sed -i 's|external_dirs: \[\]|external_dirs:\n    - /root/.cc-switch/skills|' ~/.hermes/config.yaml
+sed -i 's|external_dirs: \[\]|external_dirs:\n    - /home/hy/.cc-switch/skills|' ~/.hermes/config.yaml
 ```
 
 ### 4. 同步到 Hermes 目录

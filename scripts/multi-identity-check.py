@@ -5,7 +5,7 @@ import sys
 
 errors = []
 
-with open('/root/.hermes/config.yaml') as f:
+with open('/home/hy/.hermes/config.yaml') as f:
     cfg = yaml.safe_load(f)
 
 print("=== 1. 默认启动人格 ===")
@@ -44,7 +44,7 @@ for name, info in expected.items():
         all_ok = False
 
 print("\n=== 4. YAML 文件结构检查 ===")
-with open('/root/.hermes/config.yaml') as f:
+with open('/home/hy/.hermes/config.yaml') as f:
     raw = f.read()
 
 # 检查是否有 unicode 转义
@@ -62,7 +62,7 @@ else:
     errors.append("agent.personalities 结构缺失")
 
 print("\n=== 5. SOUL.md 身份定义检查 ===")
-with open('/root/.hermes/SOUL.md') as f:
+with open('/home/hy/.hermes/SOUL.md') as f:
     soul = f.read()
 
 for name in expected:
@@ -81,10 +81,10 @@ else:
 print("\n=== 6. skill 文件夹存在性检查 ===")
 import subprocess
 result = subprocess.run(
-    ['ls', '-d', '/root/.hermes/skills/学习助手',
-               '/root/.hermes/skills/全栈开发',
-               '/root/.hermes/skills/办公助手',
-               '/root/.hermes/skills/金点子'],
+    ['ls', '-d', '/home/hy/.hermes/skills/学习助手',
+               '/home/hy/.hermes/skills/全栈开发',
+               '/home/hy/.hermes/skills/办公助手',
+               '/home/hy/.hermes/skills/金点子'],
     capture_output=True, text=True
 )
 if result.returncode == 0:

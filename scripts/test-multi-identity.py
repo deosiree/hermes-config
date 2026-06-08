@@ -2,12 +2,12 @@
 """
 Hermes 多身份自测脚本
 验证四个身份配置正确，可正常切换
-运行: python3 /root/.hermes/scripts/test-multi-identity.py
+运行: python3 /home/hy/.hermes/scripts/test-multi-identity.py
 """
 import os, sys, yaml, re
 
-CONFIG = "/root/.hermes/config.yaml"
-SOUL = "/root/.hermes/SOUL.md"
+CONFIG = "/home/hy/.hermes/config.yaml"
+SOUL = "/home/hy/.hermes/SOUL.md"
 
 PASS = 0
 FAIL = 0
