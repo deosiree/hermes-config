@@ -1,0 +1,27 @@
+{
+  "skill_name": "设计-新skill草图",
+  "evals": [
+    {
+      "id": "create-intention-skill",
+      "category": "should_trigger",
+      "prompt": "缺口类型为intention-skill，描述：缺少范围筛选复习",
+      "expected_output": "设计intention-skill草稿 → 展示给用户 → 等待Y/N",
+      "assertions": [
+        "提到intention-skill",
+        "提到草图或草案",
+        "提到Y/N确认"
+      ]
+    },
+    {
+      "id": "create-feature-skill",
+      "category": "should_trigger",
+      "prompt": "缺口类型为feature-skill，描述：缺少按分数过滤的抽题功能",
+      "expected_output": "设计feature-skill草稿 → 展示给用户 → 等待Y/N",
+      "assertions": [
+        "提到feature-skill",
+        "提到抽题功能",
+        "提到Y/N确认"
+      ]
+    }
+  ]
+}

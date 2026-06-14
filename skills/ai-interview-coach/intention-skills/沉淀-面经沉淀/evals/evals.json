@@ -1,0 +1,36 @@
+{
+  "skill_name": "沉淀-面经沉淀",
+  "evals": [
+    {
+      "id": "should-trigger-sediment",
+      "category": "should_trigger",
+      "prompt": "用户学习了新的'AI Agent 安全评估'主题，评分4分，该主题不在Q1-Q12中",
+      "expected_output": "检测为新题 → 判断有价值 → 输出沉淀草稿 → 询问Y/N",
+      "assertions": [
+        "提到Q13或新编号",
+        "提到标准答案",
+        "提到Y/N确认"
+      ]
+    },
+    {
+      "id": "should-not-trigger-existing",
+      "category": "should_not_trigger",
+      "prompt": "用户学习了Q1（i18n翻译项目），评分3分",
+      "expected_output": "已有题目，不应触发沉淀流程",
+      "assertions": [
+        "不应提议沉淀",
+        "不应提到新编号"
+      ]
+    },
+    {
+      "id": "should-not-trigger-low-score",
+      "category": "should_not_trigger",
+      "prompt": "用户学习新主题但评分2分（回答质量低）",
+      "expected_output": "评分<4分，不应触发",
+      "assertions": [
+        "不应提议沉淀",
+        "不应要求写入"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "写入-面经条目",
+  "evals": [
+    {
+      "id": "append-new-question",
+      "category": "should_trigger",
+      "prompt": "新题Q13: 请讲讲AI Agent安全评估的流程，框架STAR-R",
+      "expected_output": "确定编号Q13 → 定位STAR-R章节 → 写入条目 → 更新映射表",
+      "assertions": [
+        "提到Q13",
+        "提到STAR-R章节",
+        "不修改打卡表"
+      ]
+    },
+    {
+      "id": "idempotent-check",
+      "category": "should_trigger",
+      "prompt": "写入Q13后再次尝试写入同一题",
+      "expected_output": "检测到已存在，跳过不重复写入",
+      "assertions": [
+        "检测到编号冲突",
+        "跳过写入"
+      ]
+    }
+  ]
+}

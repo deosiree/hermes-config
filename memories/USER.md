@@ -1,0 +1,1 @@
+User is an AI Agent Developer candidate preparing for interviews using a structured 6-week plan. Files live in Obsidian vault at /mnt/c/Documents/Repertory/Hermes-Obsidian/AI面试/ (Windows path), not in WSL. User catches skill mistakes quickly and expects self-correction without prompting.

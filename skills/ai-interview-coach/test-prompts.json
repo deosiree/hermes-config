@@ -6,5 +6,11 @@
   "使用 $ai-interview-coach 今天休息",
   "使用 $ai-interview-coach 全部复习",
   "使用 $ai-interview-coach 跳到第3周",
-  "什么是MCP协议？（不应触发ai-interview-coach）"
+  "什么是MCP协议？（不应触发ai-interview-coach）",
+  "完整流程：使用 $ai-interview-coach 今天开始学习 → 考试Q1,Q4 → 打分 → 引导学习 → 更新打卡表",
+  "面经沉淀：使用 $ai-interview-coach 今天学习新领域主题'A 股电力行业 AI Agent 合规评估' (评分4分, 超出Q1-Q12)",
+  "自我迭代：使用 $ai-interview-coach 连续3天遇到无法处理的复习请求'按日期范围+分数过滤'",
+  "复习指定题：使用 $ai-interview-coach 复习 Q5 和 Q6",
+  "进度查询：使用 $ai-interview-coach 看进度",
+  "非触发：解释什么是 LangGraph 的 StateGraph"
 ]

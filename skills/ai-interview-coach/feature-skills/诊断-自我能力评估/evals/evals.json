@@ -1,0 +1,26 @@
+{
+  "skill_name": "诊断-自我能力评估",
+  "evals": [
+    {
+      "id": "trigger-after-3-times",
+      "category": "should_trigger",
+      "prompt": "连续3次实跑发现同一缺口：无法处理'按日期范围+分数过滤'的复习请求",
+      "expected_output": "缺口计数≥3 → 触发迭代 → 输出诊断结果",
+      "assertions": [
+        "提到3次或连续",
+        "提到触发迭代",
+        "提到意图路由或功能执行"
+      ]
+    },
+    {
+      "id": "not-trigger-1-time",
+      "category": "should_not_trigger",
+      "prompt": "第1次实跑发现缺口",
+      "expected_output": "连续<3次，记录但暂不触发",
+      "assertions": [
+        "不应触发迭代",
+        "不应要求创建新skill"
+      ]
+    }
+  ]
+}

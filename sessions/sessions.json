@@ -1,9 +1,9 @@
 {
   "agent:main:weixin:dm:o9cq800GUpi0hA0d5EI93VvvhEPY@im.wechat": {
     "session_key": "agent:main:weixin:dm:o9cq800GUpi0hA0d5EI93VvvhEPY@im.wechat",
-    "session_id": "20260614_111705_542241a9",
+    "session_id": "20260614_124055_fda59a",
     "created_at": "2026-06-14T11:17:05.510925",
-    "updated_at": "2026-06-14T12:05:59.018860",
+    "updated_at": "2026-06-14T12:58:57.958665",
     "display_name": null,
     "platform": "weixin",
     "chat_type": "dm",
@@ -12,7 +12,7 @@
     "cache_read_tokens": 0,
     "cache_write_tokens": 0,
     "total_tokens": 0,
-    "last_prompt_tokens": 41622,
+    "last_prompt_tokens": 61204,
     "estimated_cost_usd": 0.0,
     "cost_status": "unknown",
     "expiry_finalized": false,
