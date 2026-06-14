@@ -17,3 +17,38 @@ __pycache__/
 .usage.json.lock
 .usage.json.lock.lock
 .bundled_manifest
+
+# Runtime state
+gateway.pid
+gateway.lock
+gateway-startup.log
+auth.lock
+feishu_seen_message_ids.json
+
+# Cache
+audio_cache/
+cache/
+
+# Binaries
+bin/
+
+# Session data
+channel_directory.json
+feishu_seen_message_ids.json
+
+# Cron runtime
+cron/
+cron/output/
+
+# Kanban
+kanban.db
+kanban.db.*
+
+# Logs
+logs/
+
+# Embedded git repo
+hermes-agent/
+
+# WeChat accounts
+weixin/
