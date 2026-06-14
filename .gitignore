@@ -52,3 +52,7 @@ hermes-agent/
 
 # WeChat accounts
 weixin/
+
+# Reansonix
+.Reansonix/
+.codegraph/

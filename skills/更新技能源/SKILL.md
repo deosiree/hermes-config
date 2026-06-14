@@ -5,6 +5,14 @@ description: 当需要从 cc-switch 管理的技能仓库（如 cursor-config）
 
 # 更新技能源 — 从仓库拉取到 Gateway 生效
 
+## ⚠️ 重要：Hermes 唯一真相源
+
+`~/.hermes/` 是 Hermes 配置和技能的唯一真相源（truth source）。
+`~/.hermes-config/` 已被移除，git 仓库已迁移到 `~/.hermes/.git`。
+远端仓库地址不变（`git@github.com:deosiree/hermes-config.git`），但工作目录现在是 `~/.hermes/`。
+
+**不再需要单独操作 `.hermes-config/`。** 所有配置/技能更新直接在 `~/.hermes/` 中进行。
+
 ## 流程
 
 ```mermaid

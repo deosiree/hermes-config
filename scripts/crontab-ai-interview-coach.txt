@@ -1,0 +1,4 @@
+# ai-interview-coach: 每晚9点提醒学习
+0 21 * * * /home/hy/.hermes/scripts/ai-interview-reminder.sh
+# 安装方式：crontab /home/hy/.hermes/scripts/crontab-ai-interview-coach.txt
+# 或在 crontab -e 中追加以上行

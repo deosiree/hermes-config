@@ -1,0 +1,5 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-06-14T12:00	baseline	ai-interview-coach	-	-	baseline	-	Initial creation	dry_run
+
+2026-06-14T12:00	baseline	ai-interview-coach	-	69.8	baseline	-	初始基线评估	dry_run
+2026-06-14T12:30	opt-r1-fallback	ai-interview-coach	69.8	83.9	keep	失败模式+检查点+反模式	修dim3/dim4/dim9: fallback表+CHECKPOINT标记+🚫反模式章节	dry_run

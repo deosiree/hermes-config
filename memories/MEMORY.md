@@ -1,0 +1,1 @@
+hermes-file-conventions 存在重复 skill 路径：/home/hy/.hermes/skills/hermes-file-conventions/SKILL.md 和 /home/hy/.hermes/skills/hermes-file-conventions/hermes-file-conventions/SKILL.md 两者内容相同。需要后续清理一个（后者是旧嵌套结构，应先删除）。

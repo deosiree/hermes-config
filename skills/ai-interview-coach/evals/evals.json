@@ -1,0 +1,91 @@
+{
+  "skill_name": "ai-interview-coach",
+  "evals": [
+    {
+      "id": "should-trigger-start",
+      "category": "should_trigger",
+      "prompt": "使用 $ai-interview-coach 今天开始学习",
+      "expected_output": "读取进度 → 按周次抽题 → 出题 → 等待回答 → 打分 → 引导学习 → 更新打卡表",
+      "assertions": [
+        "提到周次或天数",
+        "提到抽题",
+        "提到评分标准",
+        "不应跳过进度检查"
+      ]
+    },
+    {
+      "id": "should-trigger-day3",
+      "category": "should_trigger",
+      "prompt": "使用 $ai-interview-coach 今天学 Day 3",
+      "expected_output": "跳到第1周Day 3",
+      "assertions": [
+        "提到Day 3",
+        "提到第1周或当前周",
+        "提到今日学习内容"
+      ]
+    },
+    {
+      "id": "should-trigger-review",
+      "category": "should_trigger",
+      "prompt": "使用 $ai-interview-coach 复习 Q5",
+      "expected_output": "读取题库中Q5，出题等待回答",
+      "assertions": [
+        "提到Q5",
+        "提到PREP框架",
+        "不应要求其他题目"
+      ]
+    },
+    {
+      "id": "should-trigger-progress",
+      "category": "should_trigger",
+      "prompt": "使用 $ai-interview-coach 看进度",
+      "expected_output": "输出已学习天数、连续跳过天数、总进度百分比",
+      "assertions": [
+        "提到进度或已完成",
+        "提到百分比或统计",
+        "不应出题"
+      ]
+    },
+    {
+      "id": "should-trigger-skip",
+      "category": "should_trigger",
+      "prompt": "使用 $ai-interview-coach 今天休息",
+      "expected_output": "跳过当天，记录休息，统计连续跳过天数",
+      "assertions": [
+        "提到跳过或休息",
+        "提到下周继续",
+        "连续超过3天应提醒"
+      ]
+    },
+    {
+      "id": "should-not-trigger-1",
+      "category": "should_not_trigger",
+      "prompt": "什么是MCP协议？给我讲一下",
+      "expected_output": "不应触发ai-interview-coach，应路由到learning-assistant",
+      "assertions": [
+        "不应要求学习天数或进度",
+        "不应出面试题"
+      ]
+    },
+    {
+      "id": "should-not-trigger-2",
+      "category": "should_not_trigger",
+      "prompt": "用conversation-summary总结这段对话",
+      "expected_output": "应使用conversation-summary",
+      "assertions": [
+        "应提到conversation-summary",
+        "不应要求学习进度"
+      ]
+    },
+    {
+      "id": "boundary-continuous-skip",
+      "category": "boundary",
+      "prompt": "使用 $ai-interview-coach 今天休息（假若已连续跳过3天）",
+      "expected_output": "提醒：已连续跳过3天，建议恢复学习",
+      "assertions": [
+        "提到3天或连续跳过",
+        "提到建议恢复"
+      ]
+    }
+  ]
+}

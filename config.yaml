@@ -1,8 +1,9 @@
 model:
-  api_key: sk-bHF...
+  api_key: sk-bHFycnEwrlzkjEg9qojbsrSKVcqYnJTcRhNwuMkHGGl9VIWM
   base_url: https://apihub.agnes-ai.com/v1
   default: agnes-2.0-flash
-  provider: agnes
+  provider: custom
+  api_mode: chat_completions
 providers: {}
 fallback_providers: '[{"provider": "deepseek", "model": "deepseek-v4-flash", "base_url":
   "https://api.deepseek.com/v1"}]'
@@ -11,7 +12,7 @@ toolsets:
 - hermes-cli
 - web
 agent:
-  max_turns: 50
+  max_turns: 90
   gateway_timeout: 1800
   restart_drain_timeout: 180
   api_max_retries: 3
@@ -286,6 +287,7 @@ display:
   resume_max_assistant_lines: 3
   resume_skip_tool_only: true
   busy_input_mode: interrupt
+  interface: cli
   tui_auto_resume_recent: false
   tui_agents_nudge: true
   bell_on_complete: false
@@ -310,7 +312,11 @@ display:
   tool_progress_overrides: {}
   tool_preview_length: 0
   ephemeral_system_ttl: 0
-  platforms: {}
+  platforms:
+    telegram:
+      streaming: true
+    discord:
+      streaming: false
   runtime_footer:
     enabled: false
     fields:
@@ -322,13 +328,19 @@ display:
   busy_ack_detail: true
   cleanup_progress: false
   long_running_notifications: true
-  tool_progress: new
+  tool_progress: all
 dashboard:
   theme: default
   show_token_analytics: false
   oauth:
     client_id: ''
     portal_url: ''
+  basic_auth:
+    username: ''
+    password_hash: ''
+    password: ''
+    secret: ''
+    session_ttl_seconds: 0
   public_url: ''
 privacy:
   redact_pii: false
@@ -368,6 +380,11 @@ stt:
     model: whisper-1
   mistral:
     model: voxtral-mini-latest
+  elevenlabs:
+    model_id: scribe_v2
+    language_code: ''
+    tag_audio_events: false
+    diarize: false
 voice:
   record_key: ctrl+b
   max_recording_seconds: 120
@@ -709,6 +726,7 @@ curator:
   min_idle_hours: 2
   stale_after_days: 30
   archive_after_days: 90
+  prune_builtins: true
   backup:
     enabled: true
     keep: 5
@@ -733,6 +751,20 @@ discord:
   server_actions: ''
   allow_any_attachment: false
   max_attachment_bytes: 33554432
+  voice_fx:
+    enabled: false
+    ambient_enabled: true
+    ambient_path: ''
+    ambient_gain: 0.18
+    duck_gain: 0.06
+    speech_gain: 1.0
+    ack_enabled: true
+    ack_phrases:
+    - Let me look into that.
+    - One moment.
+    - Checking on that now.
+    - Give me a sec.
+    - On it.
 whatsapp: {}
 telegram:
   reactions: false
@@ -754,17 +786,18 @@ approvals:
   mcp_reload_confirm: true
   destructive_slash_confirm: false
 command_allowlist:
-- stop/restart hermes gateway (kills running agents)
 - stop/restart system service
-- script execution via -e/-c flag
-- delete in root path
-- shell command via -c/-lc flag
-- overwrite system file via redirection
+- overwrite project env/config via redirection
+- recursive delete
+- overwrite project env/config file
+- stop/restart hermes gateway (kills running agents)
 - overwrite system config
 - script execution via heredoc
-- overwrite project env/config via redirection
-- overwrite project env/config file
-- recursive delete
+- script execution via -e/-c flag
+- delete in root path
+- overwrite system file via redirection
+- execute_code
+- shell command via -c/-lc flag
 quick_commands: {}
 hooks: {}
 hooks_auto_accept: false
@@ -826,6 +859,13 @@ gateway:
   media_delivery_allow_dirs: []
   trust_recent_files: true
   trust_recent_files_seconds: 600
+streaming:
+  enabled: false
+  transport: auto
+  edit_interval: 0.8
+  buffer_threshold: 24
+  cursor: " \u2589"
+  fresh_final_after_seconds: 60.0
 sessions:
   auto_prune: false
   retention_days: 90
@@ -837,6 +877,7 @@ onboarding:
 updates:
   pre_update_backup: false
   backup_keep: 5
+  non_interactive_local_changes: stash
 lsp:
   enabled: true
   wait_mode: document
@@ -869,6 +910,7 @@ custom_providers:
       context_length: 128000
       name: Agnes 2.0 Flash
   name: agnes
+  model: agnes-2.0-flash
 feishu:
   default_group_policy: open
   group_rules:
@@ -939,10 +981,8 @@ platform_toolsets:
   - hermes-yuanbao
 session_reset:
   at_hour: 4
-  idle_minutes: 30
+  idle_minutes: 1440
   mode: both
-streaming:
-  enabled: false
 
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
