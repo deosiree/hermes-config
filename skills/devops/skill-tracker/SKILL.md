@@ -102,7 +102,7 @@ python3 ~/.hermes/scripts/skill-increment.py <skill_name>
 | 触发条件 | 一线修复 | 仍失败兜底 |
 |----------|----------|------------|
 | 所有 candidate 都被 pinned | 告诉用户 "所有 skill 都已固定，无法自动淘汰"，贴出 pinned 列表 | 请用户手动 unpin 后再试 |
-| sed 修改 config.yaml 后 YAML 格式损坏 | `python3 -c "import yaml; yaml.safe_load(open('/root/.hermes/config.yaml'))"` 验证 | 从 `~/.hermes-config/config.yaml` 恢复备份；回退 Y.count 还原 |
+python3 -c "import yaml; yaml.safe_load(open(os.path.expanduser('~/.hermes/config.yaml')))" 验证 | 从 `~/.hermes/config.yaml` 恢复备份
 | Y 和 X 同名（自替换） | 不做任何操作，打印 "X 已在活跃列表中" | 跳过本轮淘汰，询问用户是否仍要手动启用
 
 ### 3. 手动重平衡
@@ -131,7 +131,7 @@ python3 ~/.hermes/scripts/skill-increment.py <skill_name>
 | 触发条件 | 一线修复 | 仍失败兜底 |
 |----------|----------|------------|
 | 脚本找不到 TSV | 提示用户运行初始化流程（Phase 1） | 退出，不修改任何文件 |
-| 脚本修改后 config.yaml YAML 损坏 | 从 `~/.hermes-config/config.yaml` 恢复备份 | 打印 `"YAML_CHECK_FAILED"` 标签供用户搜索，退出码 2 |
+| 脚本修改后 config.yaml YAML 损坏 | 从 `~/.hermes/config.yaml` 恢复备份 | 打印 `"YAML_CHECK_FAILED"` 标签供用户搜索，退出码 2 |
 | 重平衡后活跃数 ≠ 30 | 打印警告 `"活跃数≠30: N个活跃"` | 运行 `--dry-run` 验证，让用户人工确认 |
 
 ### 4. 查看当前状态
